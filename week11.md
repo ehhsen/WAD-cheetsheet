@@ -1,8 +1,75 @@
 saira benazir mahnoorShakeel and mujeeb will push here
 
-##
+#Benazir and Saira Part(Nov 19)
 
-##
+##Benazir
+
+
+## 1. JavaScript Modules
+
+Modules are separate JavaScript files used to organize code. Variables and functions inside a module are private unless they are exported. Modules help prevent name conflicts.
+
+```javascript
+<script src="art.js" type="module"></script>
+```
+
+- `type="module"` tells the browser to treat the file as a module.
+- Modules follow the same-origin policy and should be run through a web server, such as Live Server.
+
+## 2. Export and Import
+
+**Export:** Allows functions, variables or classes to be used in other JavaScript files.
+
+```javascript
+export const MAX_GPA = 4;
+
+export function formatArtist(first, last) {
+  return first + " " + last;
+}
+```
+
+**Import:** Allows us to use exported items from another module.
+
+```javascript
+import { MAX_GPA, formatArtist } from "./artist.js";
+
+console.log(MAX_GPA);
+console.log(formatArtist("Ali", "Khan"));
+```
+
+- Named exports are imported using `{ }`.
+- The file path should start with `./` or `/`, or be an absolute path.
+
+## 3. Default Export
+
+A module can have one default export. It is imported without curly braces and can be given any name.
+
+```javascript
+export default function Student(id, name) {
+  this.id = id;
+  this.name = name;
+}
+```
+
+**Importing:**
+
+```javascript
+import Student from "./student.js";
+```
+
+- A module can have only one default export.
+- Named exports use `{ }`, while default exports do not.
+
+## 4. JavaScript Modules vs CommonJS
+
+Node.js uses two module systems.
+
+| JavaScript Modules (ES Modules) | CommonJS |
+|---|---|
+| `.mjs` | `.cjs` |
+| `export` | `module.exports` |
+| `import` | `require()` |
+
 
 # Mahnoor and Mujeeb Part (Nov 23)
 
