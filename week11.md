@@ -1,4 +1,181 @@
 saira benazir mahnoorShakeel and mujeeb will push here
+**BY Saira Shah (04072413030)**
+# Part 1 of Lecture #19
+# JavaScript: Prototypes, Classes, and Inheritance
+## 1. Problem: Every Object Gets Its Own Copy of Every Method
+
+Objects contain:
+- **Attributes (data):** Store an object's individual values.
+- **Methods (functions):** Perform operations on the object.
+Each object should have its own attribute values. However, defining methods inside a constructor creates a separate function object for every instance, even when the method's code is identical.
+### Example: Method Inside a Constructor
+```
+function Student(id, name) {
+    this.id = id;
+    this.name = name;
+    this.print = function () {
+        console.log(this.id, this.name);
+    };
+}
+let s1 = new Student(1, "Ali");
+let s2 = new Student(2, "Bia");
+s1.print(); // 1 Ali
+s2.print(); // 2 Bia
+console.log(s1.print === s2.print); // false
+```
+- `s1` and `s2` each have their own `id` and `name`.
+- Each object also gets a separate `print()` function.
+- `s1.print === s2.print` is `false` because they are two different function objects.
+
+### Why Is This Inefficient?
+
+A function expression creates a function object containing the function's definition. When methods are placed inside a constructor, that function object is created again for every instance. With hundreds or thousands of objects, this wastes memory and may affect browser responsiveness and execution performance.
+
+## 2. Solution 1: Prototypes
+
+A **prototype** is a shared object through which instances can access common properties and methods.
+
+A constructor function has a `prototype` property. When objects are created using `new`, they can access properties and methods defined on that constructor's prototype.
+
+Instead of defining a method inside the constructor, define it once on `ConstructorName.prototype`.
+
+### Example: Method on a Prototype
+
+```
+function Student(id, name) {
+    this.id = id;
+    this.name = name;
+}
+// Define the method once on the prototype
+Student.prototype.print = function () {
+    console.log(this.id, this.name);
+};
+let s1 = new Student(1, "Ali");
+let s2 = new Student(2, "Bia");
+s1.print(); // 1 Ali
+s2.print(); // 2 Bia
+console.log(s1.print === s2.print); // true
+```
+- Each object has its own attributes (`id` and `name`).
+- Both objects share the same `print()` method through `Student.prototype`.
+- `s1.print === s2.print` is `true` because both access the same function.
+The prototype approach defines a method only once, regardless of how many instances are created. The textbook illustrates this with 100 `Card` objects: storing methods separately for every object uses much more memory than sharing them through one prototype.
+### Example: Shared Method in Card Objects
+```
+function Card(title) {
+    this.title = title;
+}
+// Shared method
+Card.prototype.show = function () {
+    console.log(this.title);
+};
+let c1 = new Card("Van Gogh");
+let c2 = new Card("Monet");
+c1.show(); // Van Gogh
+c2.show(); // Monet
+```
+- `show()` is defined only once on `Card.prototype`.
+- All Card objects share the same method.
+- Each object has its own `title`.
+**Important:** Class methods are automatically stored on the class's prototype, not separately inside every object.
+## 3. Extending Built-in Types with Prototypes
+Prototypes can also add new methods to existing JavaScript types, such as String.
+### Example: Count Character Occurrences
+```
+String.prototype.count = function(c) {
+    let count = 0;
+    for (let i = 0; i < this.length; i++) {
+        if (this.charAt(i) === c) count++;
+    }
+    return count;
+};
+console.log("ABCDFF".count("F")); // 2
+```
+- `String.prototype.count` adds a new method to strings.
+- `this` refers to the string calling the method.
+- `charAt(i)` gets the character at position `i`.
+- The method returns the number of occurrences of the given character.
+## 4. Solution 2: Classes
+ES6 introduced **class syntax** as a cleaner way to create objects and define shared methods.
+- **constructor():** Initializes object attributes.
+- **Class methods:** Are automatically stored on the class prototype.
+- **All instances share the same methods**, saving memory.
+### Example: Class
+```
+class Card {
+    constructor(title) {
+        this.title = title;
+    }
+    show() {
+        console.log(this.title);
+    }
+}
+let c1 = new Card("JavaScript");
+c1.show(); // JavaScript
+```
+### Advantages of Classes
+
+- Methods are shared through the prototype.
+- Saves memory by avoiding duplicate methods.
+- Provides cleaner and more organized syntax.
+  
+- JavaScript classes were introduced in ES6.
+- They are **syntactical sugar** over the existing prototype-based approach.
+- Internally, they use constructor functions and prototypes.
+- They provide a cleaner syntax for object-oriented programming.
+### Class Expression
+A class can also be assigned to a variable. This is called a **class expression**.
+const Student = class {
+    constructor(name) {
+        this.name = name;
+    }
+};
+```
+## 5. Inheritance with extends and super
+**Inheritance** allows a child class to reuse the attributes and methods of a parent class.
+
+- **extends:** Creates a child class from a parent class.
+- **super():** Calls the parent class's constructor.
+- **super.methodName():** Calls a parent class method.
+
+### Example: Inheritance
+```
+class Card {
+    constructor(title) {
+        this.title = title;
+    }
+    show() {
+        console.log(this.title);
+    }
+}
+class VideoCard extends Card {
+    constructor(title, duration) {
+        super(title);
+        this.duration = duration;
+    }
+}
+let v = new VideoCard("Introduction", "10 min");
+v.show(); // Introduction
+- `**Card`** is the parent class.
+- `VideoCard` is the child class.
+- `extends` allows `VideoCard` to inherit from `Card`.
+- `super(title)` calls the parent constructor.
+- `duration` is an additional attribute of the child class.
+- The child object can use the parent's `show()` method.
+
+### Method Overriding
+When a child class defines a method with the same name as its parent, it is called **method overriding**.
+The child can also call the parent's method using `super`.
+
+class VideoCard extends Card {
+    show() {
+        super.show();
+        console.log("Video Card");
+    }
+}
+```
+Here, **`super.show()`** calls the parent's method before executing the child's additional code.
+Add a concise lecture summaryAdd a prototype-versus-class comparison
 
 ##
 
