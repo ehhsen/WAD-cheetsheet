@@ -170,3 +170,82 @@ Used to embed interactive maps, custom markers, info windows, geocoding, and dir
 ### Modern Build Tools: TypeScript & Babel
 - **TypeScript:** A typed superset of JavaScript by Microsoft that catches type errors at compile time using `interface` definitions, then compiles down to standard JavaScript.
 - **Babel:** A JavaScript compiler that transpiles modern ES6+ JavaScript and React **JSX** syntax into backwards-compatible vanilla JavaScript understood by all browsers.
+
+**Student Name**   Rayan Umar
+**Roll no**        04072413037
+**Course:**        CS324 - Web Application Development
+
+**Week 12 Intro Node.js Part**
+
+**Introduction to Node.js**
+
+•	Node.js is an asynchronous, event-driven JavaScript runtime environment.
+•	Uses Google's V8 JavaScript Engine to execute JavaScript as machine code.
+•	Allows JavaScript to run outside the browser, especially on the server-side.
+•	Can generate HTML in response to HTTP requests.
+
+**2. Advantages of Node.js**
+
+**a. Push vs Pull Architecture**
+•	Pull: Client requests information from the server, and the server responds.
+•	Push: Server sends information to clients automatically when new data is available.
+•	Example: Real-time chat applications use push architecture.
+
+**b. Blocking vs Nonblocking Architecture**
+
+**Blocking                                                  	Nonblocking (Node.js)**
+
+Waits for a task to finish.                                  	Continues other tasks.
+Uses separate processes/threads.	                       Uses a single main event loop thread.
+Requests may wait for available threads.	             Handles many concurrent requests efficiently.
+Can cause delays during I/O.                            	Suitable for I/O-intensive tasks.
+
+
+**Restaurant Example:**  
+
+•	Blocking: Waiter waits for one order to finish before taking another.
+•	Nonblocking: Waiter takes multiple orders while kitchen staff prepare them.
+
+**c. Event Loop & Asynchronous Programming**
+
+•	Node.js uses a single-threaded event loop to handle requests.
+•	Time-consuming I/O operations are handled asynchronously.
+•	The main thread does not wait for these operations to finish.
+•	When an operation completes, its callback can be executed.
+•	This allows Node.js to handle multiple concurrent requests efficiently.
+
+**Callback Function**
+
+A callback is a function passed as an argument to another function and executed later.
+fetchFromDataBase(sql, function(results) {
+    console.log(results);
+});
+
+doSomethingElse();
+doSomethingElse() can execute without waiting for the database result.
+
+**d. Disadvantages of Node.js**
+
+1.	Not ideal for traditional websites using relational databases like MySQL, Oracle and PostgreSQL.
+2.	Not suitable for CPU-intensive tasks like video processing and scientific computing.
+3.	Nested callbacks can make code difficult to understand and maintain.
+4.	A crash while servicing one request can affect other requests.
+
+**e. npm (Node Package Manager)**
+
+•	npm stands for Node Package Manager.
+•	Used to install, manage and update packages in Node.js.
+•	Installed automatically with Node.js.
+
+**f.Important npm Commands**
+
+node -v	    Checks Node.js version.
+npm -v	    Checks npm version.
+npm init	  Creates package.json interactively.
+npm init -y	Creates package.json with default values.
+npm install	Installs project dependencies.
+npm install express	Installs Express package.
+npm uninstall express	Removes Express package.
+npm install nodemon --save-dev	Installs nodemon as a development dependency.
+
+
