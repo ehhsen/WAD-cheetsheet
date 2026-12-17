@@ -1,4 +1,4 @@
-fajar, M ali, Abdul Rehamn MAlik, and Qasim 
+fajar, M ali, Abdul Rehamn MAlik, and Qasim Ali (3049)
 
 WAD Cheat Sheet 3rd December Week 13 Roll no : 3040,3047
 
@@ -42,7 +42,53 @@ app.get("/students/:id", (req, res) => {
 - `:id` is a route parameter. Its name can be changed, for example `:name` or `:symbol`.
 - `req.params.id` reads the value supplied in the URL.
 
-## 3. Sending Files and Static Resources
+## 3. Query parameter (`req.query`)
+
+Query parameters are key-value pairs that you pass in a URL to send additional information to the server.
+They are commonly used when you want to filter, search, sort, paginate, or customize data without changing the URL endpoint.
+
+**Example**
+```text
+GET /students?age=20&city=Islamabad
+```
+This sends two query parameters:
+- age = 20
+- city = Islamabad
+
+**How to access query parameters in Express?**
+
+Express provides a built-in property called `req.query`.
+```javascript
+const express = require('express');
+
+const app = express();
+
+app.get('/students', (req, res) => {
+
+    const age = req.query.age;
+    const city = req.query.city;
+
+    res.send({
+        age: age,
+        city: city
+    });
+
+});
+
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});
+```
+
+At server, `req.query` will get
+```json
+{
+    "age": "20",
+    "city": "Islamabad"
+}
+```
+
+## 4. Sending Files and Static Resources
 
 `path` is a built-in Node module for working with file paths. `__dirname` gives the current folder path, `path.join()` joins folder names, and `res.sendFile()` sends a file to the client.
 
@@ -62,7 +108,7 @@ app.use("/static", express.static(path.join(__dirname, "public")));
 - For example, `public/index.html` can be requested at `/static/index.html`.
 - Static resources include HTML, CSS, JavaScript and images.
 
-## 4. Middleware
+## 5. Middleware
 
 Middleware is a function that runs during request processing, before the final route handler or response. It normally receives `(req, res, next)`. `req` is the request, `res` is the response, and `next()` passes control to the next middleware.
 
@@ -77,7 +123,7 @@ app.use((req, res, next) => {
 - If middleware neither sends a response nor calls `next()`, the request may remain pending.
 - `app.use()` registers middleware.
 
-## 5. Environment Variables
+## 6. Environment Variables
 
 Environment variables configure an application without hardcoding settings. `process.env` contains the environment variables available to Node.
 
@@ -100,7 +146,7 @@ app.listen(port);
 
 > Add `.env` to `.gitignore` so passwords, API keys and other secrets are not pushed to a public GitHub repository.
 
-## 6. Creating a Simple JSON API
+## 7. Creating a Simple JSON API
 
 An API allows applications to communicate. A REST API commonly uses HTTP requests to access resources. JSON (JavaScript Object Notation) is a common format for exchanging data.
 
@@ -126,7 +172,7 @@ app.get("/", (req, res) => res.json(companies));
 - `res.json()` sends a JSON response.
 - Callback functions often use the error-first pattern `(err, data)`.
 
-## 7. Async/Await Alternative
+## 8. Async/Await Alternative
 
 Node also supports Promises and async/await. The promisified `fs` module can be used with `await`. `try/catch` handles errors.
 
@@ -147,7 +193,7 @@ async function getData(file) {
 - `await` waits for a Promise to settle.
 - Callbacks and async/await are two ways to handle asynchronous work.
 
-## 8. More API Routes and Useful Array Methods
+## 9. More API Routes and Useful Array Methods
 
 ```js
 app.get("/companies/:symbol", (req, res) => {
@@ -169,7 +215,7 @@ app.get("/companies/name/:text", (req, res) => {
 - `toUpperCase()` and `toLowerCase()` help make searches case-insensitive.
 - `includes()` checks whether text contains another string.
 
-## 9. Modules in Node (CommonJS)
+## 10. Modules in Node (CommonJS)
 
 Modules keep code organized in separate files. `module.exports` makes selected functions or objects available to other files; `require()` imports them. Anything not exported stays private to that module.
 
@@ -183,7 +229,7 @@ const provider = require("./scripts/company-provider.js");
 const data = provider.getData();
 ```
 
-## 10. CRUD APIs and Request Data
+## 11. CRUD APIs and Request Data
 
 CRUD means Create, Read, Update and Delete. The usual HTTP methods are:
 
@@ -222,7 +268,7 @@ app.delete("/companies/:symbol", (req, res) => {
 - Express needs `express.urlencoded({ extended: true })` to parse HTML form data.
 - Put these middleware calls **before** routes that use `req.body`.
 
-## 11. Quick Revision
+## 12. Quick Revision
 
 | Item | Meaning |
 |------|---------|
